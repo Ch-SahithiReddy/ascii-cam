@@ -10,6 +10,15 @@
 
 ## How the Real-Time Engine Works
 
+```mermaid
+flowchart LR
+    A["WebRTC Webcam\n(720p getUserMedia)"] --> B["Offscreen Canvas\nPixel Sampling"]
+    B --> C["Luminance, Contrast &\nAuto-Exposure Calibration"]
+    C --> D["Background Cutoff\nKeying"]
+    D --> E["Glyph Density Mapping\n(4 Character Sets)"]
+    E --> F["High-DPI Display Canvas\n(Up to 60 FPS + PNG Export)"]
+```
+
 - **Dual-Canvas Rendering Loop:** Captures live `getUserMedia` frames onto an offscreen canvas (`willReadFrequently: true`), samples cell-averaged pixel luminance, and renders crisp glyphs onto a `devicePixelRatio`-scaled HTML5 display canvas inside a `requestAnimationFrame` loop.
 - **Luminance Quantization & Auto-Exposure:** Dynamically adjusts contrast, brightness, and frame-averaged auto-exposure before mapping each cell's intensity onto ordered character-density ramps across four typography modes (*Fine Detail* 70-character ramp, *Minimal*, *Unicode Blocks*, and *Katakana*).
 - **Real-Time Background Cutoff:** Applies adjustable luminance thresholding to cleanly key out dark or bright backgrounds on the fly without requiring heavy segmentation models.
